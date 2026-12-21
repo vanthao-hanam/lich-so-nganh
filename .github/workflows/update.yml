@@ -2,8 +2,8 @@ name: Cập nhật lịch công tác
 
 on:
   schedule:
-    - cron: '0 0,5,11 * * *' # Tự chạy lúc 7h sáng, 12h trưa, 18h tối (giờ VN)
-  workflow_dispatch: # Cho phép bấm nút chạy thủ công bất cứ lúc nào
+    - cron: '0 0,5,11 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,9 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests beautifulsoup4
-      - run: python scraper.py
-      - run: |
+      - name: Cài Playwright và Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+      - name: Chạy cào dữ liệu bằng trình duyệt ảo
+        run: python scraper.py
+      - name: Lưu file data.json
+        run: |
           git config --global user.name "github-actions"
           git config --global user.email "actions@github.com"
           git add data.json
