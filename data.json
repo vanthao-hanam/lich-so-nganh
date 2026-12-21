@@ -1,5 +1,7 @@
 {
-  "updated_at": "21/12/2026 07:38",
+  "updated_at": "21/12/2026 07:56",
+  "week": 52,
+  "year": 2026,
   "sources": [
     {
       "don_vi": "Ban Quản lý khu Kinh tế",
@@ -202,136 +204,169 @@
   ],
   "status": {
     "H20.19": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.19&is-public=true"
     },
     "H20.3": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.3&is-public=true"
     },
     "H20.4": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.4&is-public=true"
     },
     "H20.7": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.7&is-public=true"
     },
     "H20.42": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.42&is-public=true"
     },
     "H20.10": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.10&is-public=true"
     },
     "H20.12": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.12&is-public=true"
     },
     "H20.15": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.15&is-public=true"
     },
     "H20.16": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.16&is-public=true"
     },
     "H20.17": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.17&is-public=true"
     },
     "H20.18": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.18&is-public=true"
     },
     "H20.2": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.2&is-public=true"
     },
     "H20.110": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.110&is-public=true"
     },
     "H20.125": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.125&is-public=true"
     },
     "H20.128": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.128&is-public=true"
     },
     "H20.113": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.113&is-public=true"
     },
     "H20.118": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.118&is-public=true"
     },
     "H20.122": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.122&is-public=true"
     },
     "H20.111": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.111&is-public=true"
     },
     "H20.123": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.123&is-public=true"
     },
     "H20.114": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.114&is-public=true"
     },
     "H20.119": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.119&is-public=true"
     },
     "H20.126": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.126&is-public=true"
     },
     "H20.117": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.117&is-public=true"
     },
     "H20.115": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.115&is-public=true"
     },
     "H20.129": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.129&is-public=true"
     },
     "H20.116": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.116&is-public=true"
     },
     "H20.124": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.124&is-public=true"
     },
     "H20.127": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.127&is-public=true"
     },
     "H20.120": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.120&is-public=true"
     },
     "H20.112": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.112&is-public=true"
     },
     "H20.121": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.121&is-public=true"
     },
     "H20.170": {
-      "state": "ok",
-      "count": 0
+      "state": "error",
+      "count": 0,
+      "error": "401 Client Error:  for url: https://apicqs.dongthap.gov.vn/sc/schedule?week=52&year=2026&type=3&agency-code=H20.170&is-public=true"
     }
   },
   "items": []
