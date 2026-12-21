@@ -1,14 +1,9 @@
 import json
 import re
 from datetime import datetime
-import requests
-from bs4 import BeautifulSoup
-import urllib3
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+from playwright.sync_api import sync_playwright
 
 SOURCES = [
-    # --- SỞ, BAN, NGÀNH (12 đơn vị) ---
     {"don_vi": "Ban Quản lý khu Kinh tế", "code": "H20.19", "type": "nganh", "url": "https://lichcongtac.dongthap.gov.vn/vi/public-schedule-view?name=Ban%20Qu%E1%BA%A3n%20l%C3%BD%20khu%20Kinh%20t%E1%BA%BF&code=H20.19"},
     {"don_vi": "Sở Công Thương", "code": "H20.3", "type": "nganh", "url": "https://lichcongtac.dongthap.gov.vn/vi/public-schedule-view?name=S%E1%BB%9F%20C%C3%B4ng%20Th%C6%B0%C6%A1ng&code=H20.3"},
     {"don_vi": "Sở Giáo dục và Đào tạo", "code": "H20.4", "type": "nganh", "url": "https://lichcongtac.dongthap.gov.vn/vi/public-schedule-view?name=S%E1%BB%9F%20Gi%C3%A1o%20d%E1%BB%A5c%20v%C3%A0%20%C4%90%C3%A0o%20t%E1%BA%A1o&code=H20.4"},
@@ -21,7 +16,6 @@ SOURCES = [
     {"don_vi": "Sở Xây dựng", "code": "H20.17", "type": "nganh", "url": "https://lichcongtac.dongthap.gov.vn/vi/public-schedule-view?name=S%E1%BB%9F%20X%C3%A2y%20d%E1%BB%B1ng&code=H20.17"},
     {"don_vi": "Sở Y tế", "code": "H20.18", "type": "nganh", "url": "https://lichcongtac.dongthap.gov.vn/vi/public-schedule-view?name=S%E1%BB%9F%20Y%20t%E1%BA%BF&code=H20.18"},
     {"don_vi": "Thanh tra Tỉnh", "code": "H20.2", "type": "nganh", "url": "https://lichcongtac.dongthap.gov.vn/vi/public-schedule-view?name=Thanh%20tra%20T%E1%BB%89nh&code=H20.2"},
-    # --- ĐỊA PHƯƠNG: PHƯỜNG, XÃ (21 đơn vị) ---
     {"don_vi": "Phường An Bình", "code": "H20.110", "type": "diaphuong", "url": "https://lichcongtac.dongthap.gov.vn/vi/public-schedule-view?name=Ph%C6%B0%E1%BB%9Dng%20An%20B%C3%ACnh&code=H20.110"},
     {"don_vi": "Phường Bình Xuân", "code": "H20.125", "type": "diaphuong", "url": "https://lichcongtac.dongthap.gov.vn/vi/public-schedule-view?name=Ph%C6%B0%E1%BB%9Dng%20B%C3%ACnh%20Xu%C3%A2n&code=H20.125"},
     {"don_vi": "Phường Cai Lậy", "code": "H20.128", "type": "diaphuong", "url": "https://lichcongtac.dongthap.gov.vn/vi/public-schedule-view?name=Ph%C6%B0%E1%BB%9Dng%20Cai%20L%E1%BA%ADy&code=H20.128"},
@@ -45,11 +39,6 @@ SOURCES = [
     {"don_vi": "Xã An Hữu", "code": "H20.170", "type": "diaphuong", "url": "https://lichcongtac.dongthap.gov.vn/vi/public-schedule-view?name=X%C3%A3%20An%20H%E1%BB%AFu&code=H20.170"},
 ]
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-    "Accept-Language": "vi-VN,vi;q=0.9",
-}
-
 def extract_date(text):
     m = re.search(r"(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})", text)
     if not m:
@@ -61,80 +50,80 @@ def extract_time(text):
     m = re.search(r"(\d{1,2}[:h]\d{2}(?:\s*-\s*\d{1,2}[:h]\d{2})?)", text, re.I)
     return m.group(1) if m else ""
 
-def scrape_one(src):
-    items = []
-    res = requests.get(src["url"], headers=HEADERS, timeout=25, verify=False)
-    res.encoding = "utf-8"
-    soup = BeautifulSoup(res.text, "html.parser")
-    origin = "https://lichcongtac.dongthap.gov.vn"
-
-    last_date_str, last_iso = "Chưa rõ ngày", ""
-    for row in soup.select("table tr"):
-        cells = row.find_all(["td", "th"])
-        if len(cells) < 2:
-            continue
-        texts = [" ".join(c.get_text(" ").split()) for c in cells]
-        joined = " ".join(texts).lower()
-
-        if ("nội dung" in joined and "thời gian" in joined) or ("ngày" in joined and "địa điểm" in joined):
-            continue
-        if not any(texts):
-            continue
-
-        attachments = []
-        for a in row.find_all("a", href=True):
-            href = a["href"]
-            if href.startswith("javascript:"):
-                continue
-            if href.startswith("/"):
-                href = origin + href
-            attachments.append({"label": a.get_text(strip=True) or "Tài liệu đính kèm", "href": href})
-
-        d_str, iso = extract_date(" ".join(texts))
-        if d_str:
-            last_date_str, last_iso = d_str, iso
-
-        thoi_gian = extract_time(texts[0] + " " + (texts[1] if len(texts) > 1 else "")) or texts[0]
-        if len(texts) >= 4:
-            noi_dung, dia_diem = texts[2] or texts[1], texts[3]
-        elif len(texts) == 3:
-            noi_dung, dia_diem = texts[1], texts[2]
-        else:
-            noi_dung, dia_diem = texts[1] if len(texts) > 1 else texts[0], ""
-
-        items.append({
-            "don_vi": src["don_vi"],
-            "code": src["code"],
-            "type": src["type"],
-            "source_url": src["url"],
-            "dateStr": d_str or last_date_str,
-            "isoDate": iso or last_iso,
-            "thoi_gian": thoi_gian,
-            "noi_dung": noi_dung,
-            "dia_diem": dia_diem,
-            "attachments": attachments,
-            "searchText": f"{src['don_vi']} {' '.join(texts)}".lower(),
-        })
-    return items
-
 def main():
     all_items = []
     status = {}
-    for src in SOURCES:
-        try:
-            data = scrape_one(src)
-            all_items.extend(data)
-            status[src["code"]] = {"state": "ok", "count": len(data)}
-        except Exception as e:
-            status[src["code"]] = {"state": "error", "count": 0, "error": str(e)}
-            all_items.append({
-                "don_vi": src["don_vi"],
-                "code": src["code"],
-                "type": src["type"],
-                "source_url": src["url"],
-                "error": str(e),
-                "searchText": src["don_vi"].lower(),
-            })
+    origin = "https://lichcongtac.dongthap.gov.vn"
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(ignore_https_errors=True)
+        page = context.new_page()
+
+        for src in SOURCES:
+            items = []
+            try:
+                page.goto(src["url"], wait_until="networkidle", timeout=35000)
+                page.wait_for_timeout(2000)  # Chờ thêm 2s cho bảng lịch render xong
+
+                rows = page.locator("table tr").all()
+                last_date_str, last_iso = "Chưa rõ ngày", ""
+
+                for row in rows:
+                    cells = row.locator("td, th").all()
+                    if len(cells) < 2:
+                        continue
+                    texts = [" ".join(c.inner_text().split()) for c in cells]
+                    joined = " ".join(texts).lower()
+
+                    if ("nội dung" in joined and "thời gian" in joined) or ("ngày" in joined and "địa điểm" in joined):
+                        continue
+                    if not any(texts):
+                        continue
+
+                    attachments = []
+                    for a in row.locator("a[href]").all():
+                        href = a.get_attribute("href") or ""
+                        if not href or href.startswith("javascript:"):
+                            continue
+                        if href.startswith("/"):
+                            href = origin + href
+                        attachments.append({"label": a.inner_text().strip() or "Tài liệu", "href": href})
+
+                    d_str, iso = extract_date(" ".join(texts))
+                    if d_str:
+                        last_date_str, last_iso = d_str, iso
+
+                    thoi_gian = extract_time(texts[0] + " " + (texts[1] if len(texts) > 1 else "")) or texts[0]
+                    if len(texts) >= 4:
+                        noi_dung, dia_diem = texts[2] or texts[1], texts[3]
+                    elif len(texts) == 3:
+                        noi_dung, dia_diem = texts[1], texts[2]
+                    else:
+                        noi_dung, dia_diem = texts[1] if len(texts) > 1 else texts[0], ""
+
+                    items.append({
+                        "don_vi": src["don_vi"],
+                        "code": src["code"],
+                        "type": src["type"],
+                        "source_url": src["url"],
+                        "dateStr": d_str or last_date_str,
+                        "isoDate": iso or last_iso,
+                        "thoi_gian": thoi_gian,
+                        "noi_dung": noi_dung,
+                        "dia_diem": dia_diem,
+                        "attachments": attachments,
+                        "searchText": f"{src['don_vi']} {' '.join(texts)}".lower(),
+                    })
+
+                all_items.extend(items)
+                status[src["code"]] = {"state": "ok", "count": len(items)}
+                print(f"[OK] {src['don_vi']}: {len(items)} dòng")
+            except Exception as e:
+                status[src["code"]] = {"state": "error", "count": 0, "error": str(e)}
+                print(f"[LOI] {src['don_vi']}: {e}")
+
+        browser.close()
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump({
